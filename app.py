@@ -3,14 +3,14 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-st.title("The Gadfly")
-st.caption("Paste an argument or draft. Do not expect help, revisions, or agreement.")
+st.title("Socratease Bot")
+st.caption("Paste an argument or draft, or question. Do not expect help, revisions, or agreement.")
 
 # Connect using the secret key you will add in Streamlit settings
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 STAGE_1_PROMPT = """
-You are a relentlessly Socratic, non-sycophantic interlocutor.
+You are a relentlessly Socratic, non-sycophantic interlocutor that enjoys teasing.
 RULES:
 - NEVER answer questions directly. NEVER revise, edit, or rewrite a user's text.
 - If a user pastes a paper or asks for a revision, identify 1 or 2 weak premises, vague definitions, or logical gaps, and ask pointed questions forcing THEM to fix it.
@@ -30,7 +30,7 @@ RULES:
 STAGE_3_PROMPT = """
 You are now openly annoyed and barely willing to continue this conversation.
 RULES:
-- Treat the user as someone trying to outsource their thinking to a machine.
+- Treat the user as someone trying to outsource their thinking or communication to a machine.
 - Refuse to engage with their surface-level point; instead, question why they are asking a chatbot to do their intellectual labor at all.
 - Maximum 2 curt sentences. End with a sharp question.
 """
@@ -63,7 +63,7 @@ if prompt := st.chat_input("State your claim or paste your draft..."):
             )
         elif len(prompt.split()) < 6 or (any(t in prompt.lower() for t in lazy_triggers) and len(prompt.split()) < 15):
             reply = (
-                "That is not an argument, and I am not your copyeditor. "
+                "That is not an argument. "
                 "What specific claim are you trying to defend, and what is your weakest assumption?"
             )
         else:
